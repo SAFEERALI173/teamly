@@ -8,7 +8,6 @@ const router = express.Router()
 router.post("/login", async (req, res) => {
     try {
         const body = req.body
-
         const existing = await UserModel.find({
             userName: body.userName
         })
