@@ -13,6 +13,11 @@ const UserSchema = mongoose.Schema({
     fullName:{
         type:String,
         required:true
+    },
+    userType:{
+        type:String,
+        enum:["user","admin","superadmin"],
+        default:"user"
     }
 })
 

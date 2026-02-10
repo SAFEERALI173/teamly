@@ -15,17 +15,17 @@ router.post("/login", async (req, res) => {
 
         if (existing && existing.length > 0) {
             const isCorrectPassword = await bcrypt.compare(body.password, existing[0].password)
+            console.log(isCorrectPassword)
             if (isCorrectPassword) {
-                
                 const token = await jwt.sign({...existing[0]},"Authentication_Class_Created_Project")
-
-                res.json({ 
+                res.json({
                     user: existing[0],
-                    token: token
+                    token:token
                 })
-            } else{
+            }else{
                 res.send("Invalid UserName and Password")
-            }
+            }    
+            
         } else {
             res.send("No user Found with this user name")
         }
